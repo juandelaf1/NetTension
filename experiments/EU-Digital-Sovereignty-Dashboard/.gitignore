@@ -1,0 +1,15 @@
+*.user
+*.user.txt
+*.pbit
+*.tmp
+*.bak
+
+.DS_Store
+Thumbs.db
+
+.vscode/
+.idea/
+
+__pycache__/
+
+assets/screenshots/temp/

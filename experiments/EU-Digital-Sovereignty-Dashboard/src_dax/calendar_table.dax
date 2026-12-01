@@ -1,0 +1,34 @@
+-- ============================================
+-- Dim_Calendario — Calendar Table (DAX)
+-- Project: EU Digital Sovereignty Dashboard
+-- Author: Data Consultant
+-- Date: 2026-06-08
+-- ============================================
+-- This table must be created in Power BI using
+-- Modeling > New Table and pasting this DAX.
+-- ============================================
+
+Dim_Calendario =
+VAR FechaInicio = DATE(2019, 1, 1)
+VAR FechaFin = DATE(2025, 12, 31)
+VAR CalendarioBase =
+    CALENDAR(FechaInicio, FechaFin)
+RETURN
+    ADDCOLUMNS(
+        CalendarioBase,
+        "Anio", YEAR([Date]),
+        "Mes", MONTH([Date]),
+        "Nombre_Mes", FORMAT([Date], "MMMM"),
+        "Nombre_Mes_Corto", FORMAT([Date], "MMM"),
+        "Trimestre", QUARTER([Date]),
+        "Nombre_Trimestre", "Q" & QUARTER([Date]),
+        "Semana", WEEKNUM([Date], 2),
+        "Dia_Semana", WEEKDAY([Date], 2),
+        "Nombre_Dia", FORMAT([Date], "dddd"),
+        "Nombre_Dia_Corto", FORMAT([Date], "ddd"),
+        "ID_Fecha", YEAR([Date]) * 10000 + MONTH([Date]) * 100 + DAY([Date]),
+        "Es_Festivo", FALSE,
+        "Fecha_Offset",
+            (YEAR([Date]) - YEAR(FechaInicio)) * 12
+            + MONTH([Date]) - MONTH(FechaInicio)
+    )
